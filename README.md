@@ -74,6 +74,11 @@ locadora_veiculo/
 │   ├── veiculo_dao.py
 │   └── locacao_dao.py
 ├── interface/
+│   ├── estilo/
+│   │   ├── cores.py
+│   │   ├── fontes.py
+│   │   └── componentes.py
+│   ├── tela_login.py
 │   ├── tela_clientes.py
 │   ├── tela_veiculos.py
 │   └── tela_locacoes.py
@@ -82,6 +87,11 @@ locadora_veiculo/
 │   ├── veiculo.py
 │   ├── categorias.py
 │   └── locacao.py
+├── testes/
+│   ├── test_cliente.py
+│   ├── test_veiculos.py
+│   ├── test_locacao.py
+│   └── test_banco.py
 ├── main.py
 ├── requirements.txt
 ├── .gitignore
@@ -129,6 +139,23 @@ Na primeira execução, o sistema cria um usuário padrão:
 - **Senha:** `admin123`
 
 As senhas são armazenadas com hash (PBKDF2-SHA256), nunca em texto puro.
+
+## Testes automatizados
+
+O projeto tem testes automatizados com `unittest`, que já vem com o Python. Para rodar todos:
+
+```bash
+python -m unittest discover -s testes -v
+```
+
+| Arquivo | O que testa |
+|---------|-------------|
+| `test_cliente.py` | Validação de CPF, telefone e nome; encapsulamento do CPF; máscaras |
+| `test_veiculos.py` | Herança, polimorfismo do `calcular_valor()`, encapsulamento da disponibilidade e validação de placa |
+| `test_locacao.py` | Composição de `Locacao` com `Cliente` e `Veiculo`, cálculo e devolução |
+| `test_banco.py` | Login, cadastros, CPF e placa duplicados, registro e finalização de locações |
+
+Os testes de banco usam um banco temporário, criado e apagado a cada teste. O banco real (`banco/locadora.db`) não é alterado.
 
 ## Exemplo de funcionamento
 
