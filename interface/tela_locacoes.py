@@ -4,6 +4,7 @@ from tkinter import messagebox
 
 from banco.locacao_dao import LocacaoDAO
 from interface import estilo
+from interface.estilo import Cores
 
 
 class TelaLocacoes(ctk.CTkFrame):
@@ -47,21 +48,21 @@ class TelaLocacoes(ctk.CTkFrame):
 
         ctk.CTkLabel(
             rodape, text="Finalizar locação",
-            font=(estilo.FONTE, 13, "bold"), text_color=estilo.COR_TEXTO
+            font=(estilo.FONTE, 13, "bold"), text_color=Cores.TEXTO
         ).pack(side="left", padx=(0, 12))
 
         self.entrada_id = ctk.CTkEntry(
             rodape, placeholder_text="ID", width=90, height=40,
             corner_radius=8, border_width=1,
-            border_color=estilo.COR_BORDA, fg_color=estilo.COR_CAMPO,
-            text_color=estilo.COR_TEXTO, font=(estilo.FONTE, 13)
+            border_color=Cores.BORDA, fg_color=Cores.CAMPO,
+            text_color=Cores.TEXTO, font=(estilo.FONTE, 13)
         )
         self.entrada_id.pack(side="left", padx=(0, 12))
 
         ctk.CTkButton(
             rodape, text="Finalizar", width=120, height=40,
-            corner_radius=8, fg_color=estilo.COR_PRIMARIA,
-            hover_color=estilo.COR_PRIMARIA_HOVER,
+            corner_radius=8, fg_color=Cores.PRIMARIA,
+            hover_color=Cores.PRIMARIA_HOVER,
             font=(estilo.FONTE, 13, "bold"),
             command=self.finalizar_locacao
         ).pack(side="left")

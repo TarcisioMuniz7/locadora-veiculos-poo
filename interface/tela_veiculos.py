@@ -10,6 +10,7 @@ from modelos.validacoes import (
     normalizar_placa
 )
 from interface import estilo
+from interface.estilo import Cores
 
 DICA_PLACA = "Mercosul (ABC1D23) ou modelo antigo (ABC-1234)."
 
@@ -73,13 +74,13 @@ class TelaVeiculos(ctk.CTkFrame):
         tipo = tipo_placa(placa)
 
         if tipo == "Mercosul":
-            mensagem, cor = "✓ Placa padrão Mercosul", "#059669"
+            mensagem, cor = "✓ Placa padrão Mercosul", Cores.SUCESSO
         elif tipo == "Antiga":
-            mensagem, cor = "✓ Placa modelo antigo", "#059669"
+            mensagem, cor = "✓ Placa modelo antigo", Cores.SUCESSO
         elif len(placa) == 7:
-            mensagem, cor = "Formato de placa inválido", estilo.COR_ERRO
+            mensagem, cor = "Formato de placa inválido", Cores.ERRO
         else:
-            mensagem, cor = DICA_PLACA, estilo.COR_SUAVE
+            mensagem, cor = DICA_PLACA, Cores.TEXTO_SUAVE
 
         self.entrada_placa.dica.configure(text=mensagem, text_color=cor)
 

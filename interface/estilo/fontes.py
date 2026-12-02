@@ -1,0 +1,2 @@
+
+FONTE = "Segoe UI"
